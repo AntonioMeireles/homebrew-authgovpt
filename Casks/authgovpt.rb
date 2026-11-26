@@ -21,14 +21,17 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-cask 'authgovpt' do
-  version :latest
-  sha256 :no_check
 
-  url 'https://aplicacoes.autenticacao.gov.pt/apps/Autenticacao.gov_MacOS.pkg'
-  name 'Autenticação.gov'
-  desc 'Identificação, autenticação e assinatura digital do Estado Português'
-  homepage 'https://www.autenticacao.gov.pt/cc-aplicacao'
+cask "authgovpt" do
+  version "3.16.0,3.16.1.6201"
+  sha256 "0df1526d607242349d030ea927a08adc450aa16f0f2cb70525147f6e8ab845dc"
 
-  pkg 'Autenticacao.Gov_MacOS.pkg'
+  url "https://github.com/amagovpt/autenticacao.gov/releases/download/v#{version.csv.first}/Autenticacao.gov_MacOS_#{version.csv.second}-Signed.pkg"
+  name "Autenticação.gov"
+  desc "Identificação, autenticação e assinatura digital do Estado Português"
+  homepage "https://github.com/amagovpt/autenticacao.gov"
+
+  pkg "Autenticacao.gov_MacOS_#{version.csv.second}-Signed.pkg"
+
+  uninstall pkgutil: "pt.cartaodecidadao.*"
 end
